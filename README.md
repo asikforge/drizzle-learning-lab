@@ -218,7 +218,7 @@ Run:
 bun run db:studio
 ```
 
-Documentation: https://orm.drizzle.team/docs/drizzle-studio/overview
+Documentation: https://local.drizzle.studio/
 
 ---
 
