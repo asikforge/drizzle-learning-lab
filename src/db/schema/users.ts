@@ -23,18 +23,6 @@ export const usersTable = pgTable("users", {
 		.notNull(),
 });
 
-//* Teachers pgTable
-// export const teachersTable = pgTable("teachers",{
-//     id:integer().primaryKey().generatedAlwaysAsIdentity(),
-//     name:varchar({length:100}).notNull(),
-//     detp:varchar({length:50}).notNull(),
-//     salary:decimal({precision:10,scale:2}).notNull(),
-//     phone:varchar("phone",{length:20}).notNull().unique(),
-//     subject:varchar("subject",{length:100}).notNull(),
-//     qualification:text("qualification"),
-//     expreience:integer().default(0).notNull(),
-//     isActive:boolean("is_active").default(false).notNull(),
-//     joiningDate:timestamp().defaultNow().notNull(),
-//     createdAt:timestamp("created_at",{withTimezone:true}).defaultNow().notNull(),
-//     updatedAt:timestamp("updated_at",{withTimezone:true}).notNull().defaultNow()
-// });
+export type User = typeof usersTable.$inferSelect;
+
+export type NewUser = typeof usersTable.$inferInsert;

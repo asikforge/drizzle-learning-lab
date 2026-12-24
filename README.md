@@ -84,19 +84,19 @@ psql -U postgres
 Create database:
 
 ```sql
-CREATE DATABASE drizzle_practice;
+CREATE DATABASE taskflow02;
 ```
 
 ### NeonDB Configuration
 
-1. Visit https://neon.tech/
+1. Visit https://console.neon.tech/app/projects/fancy-unit-91830868/branches/br-wild-fire-bnfk59ty/tables?schema=public&tab=data&table=users
 2. Create a new project.
 3. Configure the database name.
 4. Copy the PostgreSQL connection URL.
 5. Add the URL to `.env`.
 
 ```env
-PORT=5000
+PORT=9000
 DATABASE_URL=your_neondb_connection_url
 ```
 
@@ -118,12 +118,12 @@ File: `src/db/index.ts`
 
 ## 7. Test Database Connection
 
-File: `src/dbtest.ts`
+File: `src/index.ts`
 
 Run the database test:
 
 ```bash
-bunx tsx src/dbtest.ts
+bunx tsx src/index.ts
 ```
 
 Expected output:
@@ -138,14 +138,17 @@ Database connected successfully!
 
 File: `src/db/schema/users.ts`
 
-Create a users table using Drizzle ORM.
-
-| Column | Type | Constraint |
+| Column | Data Type | Constraint |
 |---|---|---|
 | id | integer | Primary Key, Identity |
-| name | varchar | Not Null |
-| age | integer | Not Null |
-| email | varchar | Unique, Not Null |
+| name | varchar(100) | Not Null |
+| email | varchar(255) | Unique, Not Null |
+| password | varchar(255) | Not Null |
+| phone | varchar(20) | Not Null |
+| is_done | boolean | Default false, Not Null |
+| is_active | boolean | Default false, Not Null |
+| created_at | timestamptz | Default now(), Not Null |
+| updated_at | timestamptz | Default now(), Not Null |
 
 ### Type Inference
 
