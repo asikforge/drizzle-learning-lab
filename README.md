@@ -1,4 +1,3 @@
-
 # Drizzle ORM & PostgreSQL Practice
 
 A hands-on learning repository focused on Drizzle ORM, PostgreSQL, NeonDB, Bun, and TypeScript. This project covers database setup, schema design, migrations, Drizzle Studio, and CRUD query operations.
@@ -54,12 +53,12 @@ Add scripts to `package.json`:
 
 ```json
 {
-  "scripts": {
-    "check": "biome check .",
-    "check:write": "biome check --write .",
-    "lint": "biome lint .",
-    "format": "biome format . --write"
-  }
+	"scripts": {
+		"check": "biome check .",
+		"check:write": "biome check --write .",
+		"lint": "biome lint .",
+		"format": "biome format . --write"
+	}
 }
 ```
 
@@ -138,17 +137,17 @@ Database connected successfully!
 
 File: `src/db/schema/users.ts`
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| id | integer | Primary Key, Identity |
-| name | varchar(100) | Not Null |
-| email | varchar(255) | Unique, Not Null |
-| password | varchar(255) | Not Null |
-| phone | varchar(20) | Not Null |
-| is_done | boolean | Default false, Not Null |
-| is_active | boolean | Default false, Not Null |
-| created_at | timestamptz | Default now(), Not Null |
-| updated_at | timestamptz | Default now(), Not Null |
+| Column     | Data Type    | Constraint              |
+| ---------- | ------------ | ----------------------- |
+| id         | integer      | Primary Key, Identity   |
+| name       | varchar(100) | Not Null                |
+| email      | varchar(255) | Unique, Not Null        |
+| password   | varchar(255) | Not Null                |
+| phone      | varchar(20)  | Not Null                |
+| is_done    | boolean      | Default false, Not Null |
+| is_active  | boolean      | Default false, Not Null |
+| created_at | timestamptz  | Default now(), Not Null |
+| updated_at | timestamptz  | Default now(), Not Null |
 
 ### Type Inference
 
@@ -178,11 +177,11 @@ Configure:
 
 ```json
 {
-  "scripts": {
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
-  }
+	"scripts": {
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:studio": "drizzle-kit studio"
+	}
 }
 ```
 
@@ -226,13 +225,13 @@ Documentation: https://local.drizzle.studio/
 
 Practice queries inside `src/queries/`.
 
-| No. | File | Operation |
-|---|---|---|
-| 01 | insert.ts | Insert user |
-| 02 | get-all.ts | Get all users |
-| 03 | single-get.ts | Get user by ID |
-| 04 | update.ts | Update user |
-| 05 | delete.ts | Delete user |
+| No. | File          | Operation      |
+| --- | ------------- | -------------- |
+| 01  | insert.ts     | Insert user    |
+| 02  | get-all.ts    | Get all users  |
+| 03  | single-get.ts | Get user by ID |
+| 04  | update.ts     | Update user    |
+| 05  | delete.ts     | Delete user    |
 
 ### Additional Query Topics
 
@@ -306,4 +305,3 @@ README.md
 Build a strong foundation in PostgreSQL and Drizzle ORM through practical implementation.
 
 **Practice. Understand. Build.**
-
