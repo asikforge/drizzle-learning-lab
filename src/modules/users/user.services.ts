@@ -21,4 +21,31 @@ export const createUser = async (payload: NewUser) => {
   return { ok: true as const, data: user };
 };
 
-//! ---> remove,update and getSingleUser baki ase ✅
+//? update
+export const updateUser = async (id:number,payload:Partial<NewUser>) =>{
+  const existing = await userRepository.findById(id)
+  if(!existing){
+    return {ok:false as const , reasion:"NOT_FOUND"as const,error:"User not found"}
+  }
+  if(payload.email !== undefined){
+    const emailOwner = await userRepository.findByEmail(payload.email)
+    if(emailOwner){
+      return {ok:false as const,reasion:"EMAIL_TAKEN" as const, error:"User already in use"}
+    }
+  }
+  const result = await userRepository.update(id,payload)
+  if(!result){
+    return {ok:false as const , reasion:"NOT_FOUND" as const, error:"User not found"}
+  }
+  return {ok:true as const,data:result}
+}
+
+//? delete
+export const deleteUser = async (id:number)=>{
+  const existing = await userRepository.findById(id)
+  if(!existing){
+    return {ok:false as const,reasion:"NOT_FOUND" as const , error:"User not found"}
+  }
+  const result = await userRepository.remove(id)
+  return {ok:true as const,data:result}
+}
